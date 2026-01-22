@@ -1,0 +1,43 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Tous droits réservés.
+
+Testez le nouveau système multiplateforme PowerShell https://aka.ms/pscore6
+
+PS C:\Users\HI> cd Desktop\ProjetIA\django-flutter-todo-master\django-flutter-todo-master\Backend\ai_service
+PS C:\Users\HI\Desktop\ProjetIA\django-flutter-todo-master\django-flutter-todo-master\Backend\ai_service> uvicorn main:app --reload --port 8001
+←[32mINFO←[0m:     Will watch for changes in these directories: ['C:\\Users\\HI\\Desktop\\ProjetIA\\django-flutter-todo-master\\django-flutter-todo-master\\Backend\\ai_service']
+←[32mINFO←[0m:     Uvicorn running on ←[1mhttp://127.0.0.1:8001←[0m (Press CTRL+C to quit)
+←[32mINFO←[0m:     Started reloader process [←[36m←[1m17200←[0m] using ←[36m←[1mWatchFiles←[0m
+←[32mINFO←[0m:     Started server process [←[36m20900←[0m]
+←[32mINFO←[0m:     Waiting for application startup.
+←[32mINFO←[0m:     Application startup complete.
+←[32mINFO←[0m:     127.0.0.1:62915 - "←[1mGET /docs HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:62915 - "←[1mGET /openapi.json HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:63001 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:63029 - "←[1mGET /docs HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:63029 - "←[1mGET /openapi.json HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:63096 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:63133 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:64002 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:64048 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:64957 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:58746 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:59386 - "←[1mGET /docs HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:59386 - "←[1mGET /openapi.json HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:51377 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:51389 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:53425 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:53693 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:54275 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:54759 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:60127 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:60319 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:60868 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:61076 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:55093 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:56812 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:58443 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:58722 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:58832 - "←[1mPOST /suggest/priority HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:61046 - "←[1mGET /docs HTTP/1.1←[0m" ←[32m200 OK←[0m
+←[32mINFO←[0m:     127.0.0.1:61046 - "←[1mGET /openapi.json HTTP/1.1←[0m" ←[32m200 OK←[0m

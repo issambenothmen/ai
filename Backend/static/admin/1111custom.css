@@ -1,0 +1,191 @@
+/* ================================
+   Simple, clean, blue Django Admin
+   ================================ */
+
+/* COLORS */
+:root {
+    --bg-page: #f3f4f6;
+    --bg-card: #ffffff;
+    --border-soft: #e5e7eb;
+    --border-strong: #d1d5db;
+    --text-main: #111827;
+    --text-soft: #6b7280;
+    --primary: #2563eb;       /* blue */
+    --primary-hover: #1d4ed8; /* darker blue */
+}
+
+/* GLOBAL */
+body {
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+#header {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+}
+
+#branding h1 a,
+#branding h1 {
+    color: var(--primary) !important;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* USER TOOLS (WELCOME, LOGOUT...) */
+#user-tools {
+    color: var(--text-soft);
+}
+#user-tools a {
+    color: var(--primary);
+}
+#user-tools a:hover {
+    color: var(--primary-hover);
+}
+
+/* MAIN CONTENT */
+#content {
+    margin: 24px 40px;
+}
+
+/* MODULES / CARDS */
+.module,
+.dashboard .module,
+#content-main .module,
+#content-related .module {
+    background: var(--bg-card) !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-soft) !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.06);
+}
+
+.module h2,
+.module caption {
+    border-bottom: 1px solid var(--border-soft) !important;
+    color: var(--text-soft) !important;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+/* TABLES */
+thead th {
+    background: #f9fafb !important;
+    color: var(--text-soft) !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+}
+
+tr.row1, tr.row2 {
+    background: #ffffff !important;
+}
+
+tr.row1:hover,
+tr.row2:hover {
+    background: #eff6ff !important;
+}
+
+/* LINKS */
+a {
+    color: var(--primary) !important;
+}
+a:hover {
+    color: var(--primary-hover) !important;
+}
+
+/* BUTTONS */
+.button,
+input[type=submit],
+a.button {
+    background: var(--primary) !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--primary) !important;
+    color: #ffffff !important;
+    padding: 6px 14px !important;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.button:hover,
+input[type=submit]:hover,
+a.button:hover {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* SAVE BAR */
+#submit-row {
+    background: #f9fafb !important;
+    border-top: 1px solid var(--border-soft) !important;
+}
+
+/* LABELS */
+label {
+    color: var(--text-main) !important;
+}
+
+/* INPUTS & SELECTS */
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=number],
+input[type=search],
+textarea,
+select,
+.vTextField,
+.vLargeTextField {
+    background: #ffffff !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    color: var(--text-main) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+    outline: none;
+}
+
+/* PERMISSIONS SELECT WIDGET */
+.selector {
+    border-radius: 8px !important;
+    border: 1px solid var(--border-strong) !important;
+}
+.selector select {
+    border-radius: 0 !important;
+}
+
+/* LOGIN PAGE */
+body.login {
+    background: var(--bg-page);
+}
+
+body.login #content {
+    width: 360px;
+    margin: 60px auto;
+}
+
+body.login #content-main {
+    background: var(--bg-card);
+    padding: 24px 26px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.16);
+}
+
+body.login #content h1 {
+    text-align: center;
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+/* login inputs use same style as above automatically */

@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "projectfluttertest-c6c47",
+  "private_key_id": "46a40e50a65194109861a3eec8bea9e001afc091",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC2KyktAJTdVwof\nBEAfkGRDWC1z8bGGvQF5VlZROxppBDgVO6mnzrcRRo3jHe0nzxRTeKvgXvdMAhwV\nOU6w0KsOM2PwbOAmP7awmOeaPiepoJ3+tr4+DF4tIlAdiyY97VSXvfdtsVWiJk11\n8KlN+B/S60+SOD0lxjtOpG28QwU3sInQniGvtfQLlaLNPzZ5ACdHe1vu++NrP9kq\niz9baWL5f08/B7Cq1Al9uke4md7SFBTe4PdzhQvbTwT3U1glGDfAkOqGDaCRXpI1\ntCl+HQpkDhf8giM9N6e6Z0AByVjlzR6T3OYF7DK6Q/Cd4k6p85xzDgHNIvaahjdC\nzpAlZdJBAgMBAAECggEADVLOTeeNO7wONjMIIpbbsm48Us7SUl24AiEdqo7FUXl4\nxZrJv4d3rbiIj5wkeIUlgi5g+cXQVfuQhL/egMGeRSlejZrU8Q83ZCamx8n0eixQ\nae0BMIYUjD4GeIaxGxXk2j1PX7M45WViRHY/179GSpWhyfq5hC4Br/CIQxzuwIIW\nF4B75UuAoUbWJQxXrcG3bDsRHVQOJWMyfUdt4YVAXx7d7IIi8dKMLA5AtUYL5AOD\nX4TK0XzCLh5Mx8O89qiX14Ddx4Q2gL0UTaO4mp4e3sFYJTsxsMSf1tKIXZ+Rx/mU\nC+v7UjdLT9q4tyljX9hPAvi8y5CMrPqhy+ChZ8QfsQKBgQDYMGR/0OLe9YfoHZ0x\n8sxZYwkp1MkWeC81oOnjIak8136P36bFItEws+LSGnfHEffsrsKRTCb/X1MFJdB6\nSHvS/vhUnry5w2GfeTv6RxKKnnlW/KtIJDY5tRJubhmDvqDrQec2eWbjA3IY3fkm\n2lM2kMWCXA0zWZ+4SzQ6pMJ1uQKBgQDXtvkbZlctxcu/T+K1uma/D50vNeUej4Uh\nE07qcQxGbNC+jSjlqJc3PFp0zUQQq6xMjrI+B3OkvrgizCfwoIKSEXGivcBWVmAg\nG7xH0XWjGEJdA8X7o4e/C1VQ5PAZ96j2IJ9FcUa6gn2xrPjQy9aP0j9S8yEnDxt2\nYZvypiSEyQKBgG41FTZ3RQBGCHdSiW0KChRTQTua5rvWnrJnCnQoF78VV8Z+S+TZ\nH+0E9s8GgSLxTQLSAAvT11l9vbO1GDcONllUc0Gn/itwp5aFVgb7Lj+OE+s9OQ+4\nrg/y96dl5wnbJutnGDgT4Vg+zG5S0g11ZNA/MwCGbpBL0vk/FSwEC8G5AoGAT4rS\n1H2qS+CRvtvQNz6iwHUbetsev2QgrQ+Xm+9PnXBmkL0whW7jQ6TnngZKwPLst9Yu\nd5z70ZXaBErPt3UYcJAqHN5nW+7Bx1Uy2jCsdhVt8yp/CMlGNvYQ4aFpv8mI7ikd\nUdfxQrj3bFrh7OwdFC9s1kN8yBBUChT4EkOdV7ECgYEAxj1SnTStj7YKM0pXXQGS\nYLC5MCUYA83gboYZmit9jmyVIbZ7i7nDs233ltuvFN1VUbx38vpg5bIvq8EfTSiR\noHXegE5cXl0d5c535PGbalnjn9af2Bb1YLwrND/8baOxcu7nX1Le36d67mE47oQ4\n8XgIC17gAbo7Tohmm2ADr48=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@projectfluttertest-c6c47.iam.gserviceaccount.com",
+  "client_id": "106273157347645683214",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40projectfluttertest-c6c47.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
