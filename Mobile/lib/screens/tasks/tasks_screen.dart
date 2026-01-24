@@ -5,7 +5,6 @@ import '../../core/ai_messages.dart';
 import '../../core/snack.dart';
 import '../../models/task.dart';
 import '../../providers/task_provider.dart';
-import '../../providers/auth_provider.dart';
 
 enum _Filter { all, incomplete, complete }
 
@@ -28,7 +27,7 @@ class _TasksScreenState extends State<TasksScreen> {
   final _title = TextEditingController();
   final _desc = TextEditingController();
 
-  // ✅ NEW: extra fields for Django model
+  // extra fields for Django model
   final _specialiteIdCtrl = TextEditingController(); // optional FK id
   final _sharedWithCtrl = TextEditingController(); // optional: "1,2,3"
 
@@ -85,7 +84,7 @@ class _TasksScreenState extends State<TasksScreen> {
     );
   }
 
-  // ✅ helper: parse "1,2,3" => [1,2,3]
+  // parse "1,2,3" => [1,2,3]
   List<int> _parseIds(String s) {
     final parts = s
         .split(',')
@@ -119,7 +118,7 @@ class _TasksScreenState extends State<TasksScreen> {
     final hh = d.hour.toString().padLeft(2, '0');
     final mm = d.minute.toString().padLeft(2, '0');
     return '$y-$m-$day $hh:$mm';
-    }
+  }
 
   Future<void> _openAddDialog() async {
     _title.clear();
@@ -138,7 +137,8 @@ class _TasksScreenState extends State<TasksScreen> {
         builder: (dialogCtx, setDialogState) => AlertDialog(
           backgroundColor: kSurface,
           surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text(
             'Add task',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -170,11 +170,12 @@ class _TasksScreenState extends State<TasksScreen> {
                     DropdownMenuItem(value: 'medium', child: Text('Medium')),
                     DropdownMenuItem(value: 'high', child: Text('High')),
                   ],
-                  onChanged: (v) => setDialogState(() => _priority = v ?? 'medium'),
+                  onChanged: (v) =>
+                      setDialogState(() => _priority = v ?? 'medium'),
                 ),
                 const SizedBox(height: 10),
 
-                // ✅ NEW: status
+                // status
                 DropdownButtonFormField<String>(
                   value: _status,
                   dropdownColor: kSurface,
@@ -186,32 +187,36 @@ class _TasksScreenState extends State<TasksScreen> {
                     DropdownMenuItem(value: 'doing', child: Text('Doing')),
                     DropdownMenuItem(value: 'done', child: Text('Done')),
                   ],
-                  onChanged: (v) => setDialogState(() => _status = v ?? 'todo'),
+                  onChanged: (v) =>
+                      setDialogState(() => _status = v ?? 'todo'),
                 ),
 
                 const SizedBox(height: 10),
 
-                // ✅ NEW: dates
+                // dates
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () async {
-                          final d = await _pickDateOnly(dialogCtx, _dateDebut);
+                          final d =
+                              await _pickDateOnly(dialogCtx, _dateDebut);
                           if (d != null) {
-                            // keep current time
                             final now = DateTime.now();
                             setDialogState(() {
-                              _dateDebut = DateTime(d.year, d.month, d.day, now.hour, now.minute);
-                              // optional: if date_fin < date_debut reset it
-                              if (_dateFin != null && _dateFin!.isBefore(_dateDebut!)) {
+                              _dateDebut = DateTime(
+                                  d.year, d.month, d.day, now.hour, now.minute);
+                              if (_dateFin != null &&
+                                  _dateFin!.isBefore(_dateDebut!)) {
                                 _dateFin = null;
                               }
                             });
                           }
                         },
                         child: Text(
-                          _dateDebut == null ? 'Date debut' : _fmtDate(_dateDebut),
+                          _dateDebut == null
+                              ? 'Date debut'
+                              : _fmtDate(_dateDebut),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -220,11 +225,13 @@ class _TasksScreenState extends State<TasksScreen> {
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () async {
-                          final d = await _pickDateOnly(dialogCtx, _dateFin ?? _dateDebut);
+                          final d = await _pickDateOnly(
+                              dialogCtx, _dateFin ?? _dateDebut);
                           if (d != null) {
                             final now = DateTime.now();
                             setDialogState(() {
-                              _dateFin = DateTime(d.year, d.month, d.day, now.hour, now.minute);
+                              _dateFin = DateTime(
+                                  d.year, d.month, d.day, now.hour, now.minute);
                             });
                           }
                         },
@@ -239,7 +246,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
                 const SizedBox(height: 10),
 
-                // ✅ OPTIONAL: specialite id
+                // optional: specialite id
                 TextField(
                   controller: _specialiteIdCtrl,
                   keyboardType: TextInputType.number,
@@ -249,7 +256,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
                 const SizedBox(height: 10),
 
-                // ✅ OPTIONAL: shared_with ids
+                // optional: shared_with ids
                 TextField(
                   controller: _sharedWithCtrl,
                   keyboardType: TextInputType.text,
@@ -276,12 +283,13 @@ class _TasksScreenState extends State<TasksScreen> {
                   return;
                 }
 
-                // parse optional fields
-                final specialiteId = int.tryParse(_specialiteIdCtrl.text.trim());
+                final specialiteId =
+                    int.tryParse(_specialiteIdCtrl.text.trim());
                 final sharedIds = _parseIds(_sharedWithCtrl.text);
 
-                // basic date validation
-                if (_dateDebut != null && _dateFin != null && _dateFin!.isBefore(_dateDebut!)) {
+                if (_dateDebut != null &&
+                    _dateFin != null &&
+                    _dateFin!.isBefore(_dateDebut!)) {
                   Snack.err(context, 'date_fin must be after date_debut');
                   return;
                 }
@@ -319,71 +327,49 @@ class _TasksScreenState extends State<TasksScreen> {
     final provider = context.watch<TaskProvider>();
     final list = _filtered(provider);
 
-    return Scaffold(
-      backgroundColor: kBg,
-      appBar: AppBar(
-        backgroundColor: kBg,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        title: const Text('Tasks'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: provider.loading
-                ? null
-                : () async {
-                    await context.read<TaskProvider>().refresh();
-                  },
+    // ✅ No Scaffold / No AppBar here (باش ما يبقاوش icons اللي في الدائرة)
+    return Stack(
+      children: [
+        Container(
+          color: kBg,
+          child: Column(
+            children: [
+              _Header(
+                filter: _filter,
+                total: provider.tasks.length,
+                incomplete: provider.incompleteCount,
+                complete: provider.completedCount,
+                onChange: (f) => setState(() => _filter = f),
+              ),
+              const Divider(color: Color(0xFF222222)),
+              Expanded(
+                child: provider.loading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: kAccent),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.all(12),
+                        itemCount: list.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 10),
+                        itemBuilder: (_, i) => _TaskCard(task: list[i]),
+                      ),
+              ),
+            ],
           ),
-          IconButton(
-            icon: const Icon(Icons.chat_bubble_outline),
-            onPressed: () => Navigator.pushNamed(context, '/chat'),
+        ),
+
+        // ✅ FAB (+) يبقى يخدم
+        Positioned(
+          right: 16,
+          bottom: 16,
+          child: FloatingActionButton(
+            backgroundColor: kAccent,
+            foregroundColor: Colors.white,
+            onPressed: _openAddDialog,
+            child: const Icon(Icons.add),
           ),
-          IconButton(
-            icon: const Icon(Icons.auto_awesome),
-            onPressed: () => Navigator.pushNamed(context, '/ai'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async {
-              await context.read<AuthProvider>().logout();
-              if (context.mounted) {
-                Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
-              }
-            },
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: kAccent,
-        foregroundColor: Colors.white,
-        onPressed: _openAddDialog,
-        child: const Icon(Icons.add),
-      ),
-      body: Column(
-        children: [
-          _Header(
-            filter: _filter,
-            total: provider.tasks.length,
-            incomplete: provider.incompleteCount,
-            complete: provider.completedCount,
-            onChange: (f) => setState(() => _filter = f),
-          ),
-          const Divider(color: Color(0xFF222222)),
-          Expanded(
-            child: provider.loading
-                ? const Center(
-                    child: CircularProgressIndicator(color: kAccent),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.all(12),
-                    itemCount: list.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (_, i) => _TaskCard(task: list[i]),
-                  ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -423,7 +409,8 @@ class _Header extends StatelessWidget {
             child: SegmentedButton<_Filter>(
               segments: const [
                 ButtonSegment(value: _Filter.all, label: Text('All')),
-                ButtonSegment(value: _Filter.incomplete, label: Text('Incomplete')),
+                ButtonSegment(
+                    value: _Filter.incomplete, label: Text('Incomplete')),
                 ButtonSegment(value: _Filter.complete, label: Text('Complete')),
               ],
               selected: <_Filter>{filter},
@@ -461,12 +448,12 @@ class _TaskCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
 
-        // ✅ tap يبدّل DONE فقط
+        // tap toggles DONE
         onTap: () {
           context.read<TaskProvider>().toggleComplete(task.id, !done);
         },
 
-        // ✅ long press يعمل OVERRIDE
+        // long press override
         onLongPress: () {
           context.read<TaskProvider>().overrideTask(
                 task.id,
@@ -495,39 +482,44 @@ class _TaskCard extends StatelessWidget {
                       ),
                     ),
                     if (task.description.isNotEmpty)
-                      Text(task.description, style: const TextStyle(color: kText2)),
+                      Text(task.description,
+                          style: const TextStyle(color: kText2)),
                     const SizedBox(height: 6),
                     Text(
                       'Priority: ${task.priority}',
                       style: const TextStyle(color: kAccent),
                     ),
 
-                    // ✅ override info
+                    // override info
                     if (task.isOverridden) ...[
                       const SizedBox(height: 6),
                       Text(
                         'Overridden by: ${task.overriddenByUsername ?? "-"}',
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12),
                       ),
                       Text(
                         'Overridden at: ${task.overriddenAt?.toIso8601String() ?? "-"}',
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12),
                       ),
                     ],
                   ],
                 ),
               ),
 
-              // ✅ override button
+              // override button
               IconButton(
                 tooltip: 'Override',
                 icon: const Icon(Icons.warning_amber_rounded, color: kAccent),
                 onPressed: () {
-                  context.read<TaskProvider>().overrideTask(task.id, "override from flutter");
+                  context
+                      .read<TaskProvider>()
+                      .overrideTask(task.id, "override from flutter");
                 },
               ),
 
-              // ✅ clear override
+              // clear override
               if (task.isOverridden)
                 IconButton(
                   tooltip: 'Clear override',

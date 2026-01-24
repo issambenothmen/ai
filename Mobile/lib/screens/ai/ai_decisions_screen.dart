@@ -50,48 +50,10 @@ class _AiDecisionsScreenState extends State<AiDecisionsScreen> {
     }).length;
     final historyCount = all.length - pendingCount;
 
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text('AI Assistant'),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          PopupMenuButton<_AiFilter>(
-            tooltip: 'Filter',
-            initialValue: _filter,
-            onSelected: (v) => setState(() => _filter = v),
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: _AiFilter.pending,
-                child: Text('AI Decisions (Pending)'),
-              ),
-              PopupMenuItem(
-                value: _AiFilter.history,
-                child: Text('AI History'),
-              ),
-              PopupMenuItem(
-                value: _AiFilter.all,
-                child: Text('All'),
-              ),
-            ],
-            color: const Color(0xFF1F1F1F),
-            icon: const Icon(Icons.tune, color: Colors.white),
-          ),
-          IconButton(
-            tooltip: 'Logout',
-            onPressed: () async {
-              await context.read<AuthProvider>().logout();
-              if (!context.mounted) return;
-              Snack.ok(context, 'Logged out ✅');
-              Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
-            },
-            icon: const Icon(Icons.logout, color: Colors.white),
-          ),
-        ],
-      ),
-      body: RefreshIndicator(
+    // ✅ No Scaffold / No AppBar (باش ما يبانش bar اللي فوق)
+    return Container(
+      color: Colors.black,
+      child: RefreshIndicator(
         color: _accent,
         backgroundColor: Colors.black,
         onRefresh: () => context.read<AiActionProvider>().refresh(),

@@ -117,3 +117,88 @@ REST_FRAMEWORK = {
 CSRF_TRUSTED_ORIGINS = ["http://localhost", "http://127.0.0.1"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+JAZZMIN_SETTINGS = {
+    # ===== TITLE & BRAND =====
+    "site_title": "Todo Admin",
+    "site_header": "Todo Dashboard",
+    "site_brand": "Todo App",
+    "welcome_sign": "مرحبا Issam 👋",
+    "copyright": "© 2026 Issam",
+
+    # ===== REMOVE LOGO =====
+    "site_logo": None,
+    "login_logo": None,
+    "login_logo_dark": None,
+    "site_logo_classes": "",
+
+    # ===== SIDEBAR =====
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    # ===== ICONS =====
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+
+        "todo.task": "fas fa-tasks",
+        "todo.aiactionrequest": "fas fa-robot",
+        "todo.auditlog": "fas fa-clipboard-list",
+        "todo.profile": "fas fa-id-card",
+        "todo.specialite": "fas fa-layer-group",
+
+        "authtoken.token": "fas fa-key",
+    },
+
+    # ===== TOP MENU =====
+    "topmenu_links": [
+        {"name": "Dashboard", "url": "admin:index"},
+    ],
+
+    # ===== USER MENU =====
+    "usermenu_links": [
+        {"name": "Logout", "url": "admin:logout"},
+    ],
+
+    # ===== CUSTOM CSS =====
+    "custom_css": "admin/custom.css",
+
+    "show_footer": False,
+}
+JAZZMIN_UI_TWEAKS = {
+    # ===== FORCE DARK =====
+    "theme": "cyborg",          # 🔥 أغمق من darkly
+    "dark_mode_theme": "cyborg",
+
+    # ===== NAVBAR =====
+    "navbar": "navbar-dark",
+    "navbar_border": False,
+
+    # ===== SIDEBAR =====
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_fixed": True,
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_child_indent": True,
+
+    # ===== GLOBAL COLORS =====
+    "accent": "accent-purple",
+
+    # ===== LAYOUT =====
+    "navbar_fixed": True,
+    "footer_fixed": False,
+
+    # ===== FORMS & TABLES =====
+    "body_small_text": False,
+    "brand_small_text": False,
+
+    # ===== BUTTONS =====
+    "button_classes": {
+        "primary": "btn btn-primary",
+        "secondary": "btn btn-secondary",
+        "info": "btn btn-info",
+        "warning": "btn btn-warning",
+        "danger": "btn btn-danger",
+        "success": "btn btn-success",
+    },
+}

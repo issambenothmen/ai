@@ -5,7 +5,7 @@ import '../core/api_config.dart';
 import '../core/token_store.dart';
 import '../models/task.dart';
 import '../models/ai_action_request.dart';
-import '../models/user_mini.dart';
+
 
 class ApiService {
   final TokenStore _store;

@@ -15,15 +15,10 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
 
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text('Settings'),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: Padding(
+    // ✅ No Scaffold / No AppBar
+    return Container(
+      color: Colors.black,
+      child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
@@ -100,7 +95,8 @@ class SettingsScreen extends StatelessWidget {
 
             // ===== CREATE ACCOUNT =====
             ListTile(
-              leading: const Icon(Icons.person_add_alt_1, color: Colors.white),
+              leading:
+                  const Icon(Icons.person_add_alt_1, color: Colors.white),
               title: const Text(
                 'Create account',
                 style: TextStyle(color: Colors.white),
@@ -117,7 +113,8 @@ class SettingsScreen extends StatelessWidget {
 
             // ===== LOGOUT =====
             ListTile(
-              leading: const Icon(Icons.logout, color: Colors.redAccent),
+              leading:
+                  const Icon(Icons.logout, color: Colors.redAccent),
               title: const Text(
                 'Logout',
                 style: TextStyle(color: Colors.white),

@@ -129,47 +129,25 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
       isDense: true,
       filled: true,
       fillColor: const Color(0xFF121212),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(14)),
-        borderSide: const BorderSide(color: Colors.white),
+      enabledBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(14)),
+        borderSide: BorderSide(color: Colors.white),
       ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(14)),
-        borderSide: const BorderSide(color: _accent, width: 2),
+      focusedBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(14)),
+        borderSide: BorderSide(color: _accent, width: 2),
       ),
     );
   }
 
+  // (اختياري) لو تحب logout / ai decisions بلا AppBar:
+  // تنجم تستعملهم من menu في HomeShell ولا تحط buttons في UI.
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text("ChatBot 🤖"),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          IconButton(
-            tooltip: 'AI Decisions',
-            onPressed: () => Navigator.pushNamed(context, '/ai'),
-            icon: const Icon(Icons.auto_awesome),
-            color: Colors.white,
-          ),
-          IconButton(
-            tooltip: 'Logout',
-            onPressed: () async {
-              await context.read<AuthProvider>().logout();
-              if (!context.mounted) return;
-              Snack.ok(context, 'Logged out ✅');
-              Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
-            },
-            icon: const Icon(Icons.logout),
-            color: Colors.white,
-          ),
-        ],
-      ),
-      body: Column(
+    return Container(
+      color: Colors.black,
+      child: Column(
         children: [
           Expanded(
             child: ListView.builder(
@@ -199,7 +177,6 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
               },
             ),
           ),
-
           SafeArea(
             top: false,
             child: Container(

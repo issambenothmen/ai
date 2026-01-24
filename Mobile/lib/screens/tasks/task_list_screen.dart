@@ -44,34 +44,6 @@ class _TasksScreenState extends State<TasksScreen> {
     }
   }
 
-  InputDecoration _inputDeco(String label, {String? hint}) {
-    return InputDecoration(
-      labelText: label,
-      hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38),
-      labelStyle: const TextStyle(color: Colors.white70),
-      filled: true,
-      fillColor: const Color(0xFF121212),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      enabledBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.white),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: _accent, width: 2),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.redAccent),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.redAccent, width: 2),
-        borderRadius: BorderRadius.circular(14),
-      ),
-    );
-  }
-
   Future<void> _openAddDialog() async {
     _title.clear();
     _desc.clear();
@@ -89,28 +61,25 @@ class _TasksScreenState extends State<TasksScreen> {
             TextField(
               controller: _title,
               style: const TextStyle(color: Colors.white),
-              cursorColor: _accent,
-              decoration: _inputDeco('Title', hint: 'مثال: Finish report'),
+              decoration: _inputDeco('Title'),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: _desc,
               style: const TextStyle(color: Colors.white),
-              cursorColor: _accent,
-              decoration: _inputDeco('Description', hint: 'شنوة يلزم يتعمل؟'),
+              decoration: _inputDeco('Description'),
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               value: _priority,
               dropdownColor: const Color(0xFF1F1F1F),
               style: const TextStyle(color: Colors.white),
-              iconEnabledColor: Colors.white,
-              onChanged: (v) => _priority = v ?? 'medium',
               decoration: _inputDeco('Priority'),
+              onChanged: (v) => _priority = v ?? 'medium',
               items: const [
-                DropdownMenuItem(value: 'low', child: Text('Low', style: TextStyle(color: Colors.white))),
-                DropdownMenuItem(value: 'medium', child: Text('Medium', style: TextStyle(color: Colors.white))),
-                DropdownMenuItem(value: 'high', child: Text('High', style: TextStyle(color: Colors.white))),
+                DropdownMenuItem(value: 'low', child: Text('Low')),
+                DropdownMenuItem(value: 'medium', child: Text('Medium')),
+                DropdownMenuItem(value: 'high', child: Text('High')),
               ],
             ),
           ],
@@ -118,38 +87,47 @@ class _TasksScreenState extends State<TasksScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            style: TextButton.styleFrom(foregroundColor: Colors.white70),
-            child: const Text('Cancel'),
+            child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _accent,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             ),
             onPressed: () async {
-              final title = _title.text.trim();
-              if (title.isEmpty) {
+              if (_title.text.trim().isEmpty) {
                 Snack.err(context, AiMessages.requiredField('title'));
                 return;
               }
-              try {
-                await context.read<TaskProvider>().addTask(
-                      title: title,
-                      description: _desc.text.trim(),
-                      priority: _priority,
-                    );
-                if (!mounted) return;
-                Snack.ok(context, AiMessages.taskAdded());
-                Navigator.pop(context);
-              } catch (e) {
-                if (!mounted) return;
-                Snack.err(context, AiMessages.friendlyError(e));
-              }
+              await context.read<TaskProvider>().addTask(
+                    title: _title.text.trim(),
+                    description: _desc.text.trim(),
+                    priority: _priority,
+                  );
+              if (!mounted) return;
+              Snack.ok(context, AiMessages.taskAdded());
+              Navigator.pop(context);
             },
             child: const Text('Add'),
           ),
         ],
+      ),
+    );
+  }
+
+  InputDecoration _inputDeco(String label) {
+    return InputDecoration(
+      labelText: label,
+      filled: true,
+      fillColor: const Color(0xFF121212),
+      labelStyle: const TextStyle(color: Colors.white70),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Colors.white24),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: _accent, width: 2),
       ),
     );
   }
@@ -159,115 +137,56 @@ class _TasksScreenState extends State<TasksScreen> {
     final provider = context.watch<TaskProvider>();
     final list = _filtered(provider);
 
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        title: const Text('Tasks'),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        actions: [
-          IconButton(
-            onPressed: provider.loading
-                ? null
-                : () async {
-                    try {
-                      await context.read<TaskProvider>().refresh();
-                      if (context.mounted) Snack.ok(context, 'Updated ✅');
-                    } catch (e) {
-                      if (context.mounted) Snack.err(context, AiMessages.friendlyError(e));
-                    }
-                  },
-            icon: const Icon(Icons.refresh),
+    return Stack(
+      children: [
+        Container(
+          color: Colors.black,
+          child: Column(
+            children: [
+              _Header(
+                filter: _filter,
+                total: provider.tasks.length,
+                incomplete: provider.incompleteCount,
+                complete: provider.completedCount,
+                onChange: (f) => setState(() => _filter = f),
+              ),
+              const Divider(color: Color(0x22FFFFFF)),
+              Expanded(
+                child: provider.loading
+                    ? const Center(
+                        child: CircularProgressIndicator(color: _accent),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 100),
+                        itemCount: list.length,
+                        separatorBuilder: (_, __) =>
+                            const SizedBox(height: 14),
+                        itemBuilder: (_, i) =>
+                            _TaskCard(task: list[i], accent: _accent),
+                      ),
+              ),
+            ],
           ),
-          IconButton(
-            tooltip: 'ChatBot',
-            onPressed: () => Navigator.pushNamed(context, '/chat'),
-            icon: const Icon(Icons.chat_bubble_outline),
+        ),
+
+        // FAB
+        Positioned(
+          right: 16,
+          bottom: 16,
+          child: FloatingActionButton(
+            backgroundColor: _accent,
+            onPressed: _openAddDialog,
+            child: const Icon(Icons.add),
           ),
-          IconButton(
-            tooltip: 'AI Decisions',
-            onPressed: () => Navigator.pushNamed(context, '/ai'),
-            icon: const Icon(Icons.auto_awesome),
-          ),
-          IconButton(
-            tooltip: 'Logout',
-            onPressed: () async {
-              try {
-                await context.read<AuthProvider>().logout();
-                if (context.mounted) {
-                  Snack.ok(context, 'Logged out ✅');
-                  Navigator.pushNamedAndRemoveUntil(context, '/login', (_) => false);
-                }
-              } catch (e) {
-                if (context.mounted) Snack.err(context, AiMessages.friendlyError(e));
-              }
-            },
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: _accent,
-        foregroundColor: Colors.white,
-        onPressed: _openAddDialog,
-        child: const Icon(Icons.add),
-      ),
-      body: Column(
-        children: [
-          _Header(
-            accent: _accent,
-            filter: _filter,
-            total: provider.tasks.length,
-            incomplete: provider.incompleteCount,
-            complete: provider.completedCount,
-            onChange: (f) => setState(() => _filter = f),
-          ),
-          const Divider(height: 1, color: Color(0x22FFFFFF)),
-          Expanded(
-            child: Builder(
-              builder: (_) {
-                if (provider.loading) {
-                  return const Center(child: CircularProgressIndicator(color: _accent));
-                }
-                if (provider.error != null) {
-                  return Center(
-                    child: Text(
-                      AiMessages.friendlyError(provider.error!),
-                      style: const TextStyle(color: Colors.white70),
-                      textAlign: TextAlign.center,
-                    ),
-                  );
-                }
-                if (list.isEmpty) {
-                  return Center(
-                    child: Text(
-                      _filter == _Filter.complete
-                          ? 'No completed tasks yet'
-                          : _filter == _Filter.incomplete
-                              ? 'No incomplete tasks 🎉'
-                              : 'No tasks yet',
-                      style: const TextStyle(color: Colors.white70),
-                    ),
-                  );
-                }
-                return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 90),
-                  itemCount: list.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (_, i) => _TaskCard(accent: _accent, task: list[i]),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
+/* ================= HEADER ================= */
+
 class _Header extends StatelessWidget {
-  final Color accent;
   final _Filter filter;
   final int total;
   final int incomplete;
@@ -275,7 +194,6 @@ class _Header extends StatelessWidget {
   final ValueChanged<_Filter> onChange;
 
   const _Header({
-    required this.accent,
     required this.filter,
     required this.total,
     required this.incomplete,
@@ -286,38 +204,19 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.all(12),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'All: $total   Incomplete: $incomplete   Complete: $complete',
-                  style: const TextStyle(color: Colors.white70),
-                ),
-              ),
-              const Icon(Icons.tune, color: Colors.white70),
-            ],
+          Text(
+            'All: $total   Incomplete: $incomplete   Complete: $complete',
+            style: const TextStyle(color: Colors.white70),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           SegmentedButton<_Filter>(
-            style: ButtonStyle(
-              backgroundColor: MaterialStateProperty.resolveWith((states) {
-                if (states.contains(MaterialState.selected)) return accent;
-                return const Color(0xFF151515);
-              }),
-              foregroundColor: MaterialStateProperty.resolveWith((states) {
-                if (states.contains(MaterialState.selected)) return Colors.black;
-                return Colors.white70;
-              }),
-              side: MaterialStateProperty.all(const BorderSide(color: Color(0x22FFFFFF))),
-            ),
             segments: const [
-              ButtonSegment(value: _Filter.all, label: Text('All'), icon: Icon(Icons.list_alt)),
-              ButtonSegment(value: _Filter.incomplete, label: Text('Incomplete'), icon: Icon(Icons.timelapse)),
-              ButtonSegment(value: _Filter.complete, label: Text('Complete'), icon: Icon(Icons.check_circle_outline)),
+              ButtonSegment(value: _Filter.all, label: Text('All')),
+              ButtonSegment(value: _Filter.incomplete, label: Text('Incomplete')),
+              ButtonSegment(value: _Filter.complete, label: Text('Complete')),
             ],
             selected: <_Filter>{filter},
             onSelectionChanged: (s) => onChange(s.first),
@@ -328,129 +227,73 @@ class _Header extends StatelessWidget {
   }
 }
 
+/* ================= TASK CARD (WITH SHADOW) ================= */
+
 class _TaskCard extends StatelessWidget {
   final Task task;
   final Color accent;
-  const _TaskCard({required this.task, required this.accent});
 
-  Color _priorityColor(String p) {
-    switch (p) {
-      case 'high':
-        return Colors.redAccent;
-      case 'low':
-        return Colors.greenAccent;
-      default:
-        return Colors.orangeAccent;
-    }
-  }
+  const _TaskCard({required this.task, required this.accent});
 
   @override
   Widget build(BuildContext context) {
     final done = task.status == 'done';
 
-    IconData priorityIcon;
-    switch (task.priority) {
-      case 'high':
-        priorityIcon = Icons.priority_high;
-        break;
-      case 'low':
-        priorityIcon = Icons.low_priority;
-        break;
-      default:
-        priorityIcon = Icons.drag_handle;
-    }
-
-    return Card(
-      color: const Color(0xFF1A1A1A),
-      elevation: 6,
-      shadowColor: const Color(0x33000000),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Color(0x22FFFFFF)),
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A1A1A),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0x22FFFFFF)),
+        boxShadow: [
+          BoxShadow(
+            color: done
+                ? Colors.greenAccent.withOpacity(0.25)
+                : accent.withOpacity(0.30),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             IconButton(
               icon: Icon(
                 done ? Icons.check_circle : Icons.radio_button_unchecked,
                 color: done ? Colors.greenAccent : Colors.white70,
               ),
-              onPressed: () async {
-                try {
-                  await context.read<TaskProvider>().toggleDone(task);
-                  if (!context.mounted) return;
-                  Snack.ok(context, done ? AiMessages.taskUndone() : AiMessages.taskDone());
-                } catch (e) {
-                  if (!context.mounted) return;
-                  Snack.err(context, AiMessages.friendlyError(e));
-                }
+              onPressed: () {
+                context.read<TaskProvider>().toggleDone(task);
               },
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          task.title,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            decoration: done ? TextDecoration.lineThrough : null,
-                            decorationColor: Colors.white54,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Chip(
-                        backgroundColor: const Color(0xFF121212),
-                        side: const BorderSide(color: Color(0x22FFFFFF)),
-                        visualDensity: VisualDensity.compact,
-                        label: Text(
-                          done ? 'DONE' : 'TODO',
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    task.title,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      decoration:
+                          done ? TextDecoration.lineThrough : null,
+                    ),
                   ),
-                  if (task.description != null && task.description!.trim().isNotEmpty) ...[
+                  if (task.description != null &&
+                      task.description!.isNotEmpty) ...[
                     const SizedBox(height: 6),
                     Text(
-                      task.description!.trim(),
+                      task.description!,
                       style: const TextStyle(color: Colors.white70),
                     ),
                   ],
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Icon(priorityIcon, size: 18, color: _priorityColor(task.priority)),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Priority: ${task.priority}',
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-                      const Spacer(),
-                      IconButton(
-                        icon: const Icon(Icons.delete_outline, color: Colors.white70),
-                        onPressed: () async {
-                          try {
-                            await context.read<TaskProvider>().remove(task.id);
-                            if (!context.mounted) return;
-                            Snack.ok(context, AiMessages.taskDeleted());
-                          } catch (e) {
-                            if (!context.mounted) return;
-                            Snack.err(context, AiMessages.friendlyError(e));
-                          }
-                        },
-                      ),
-                    ],
+                  const SizedBox(height: 8),
+                  Text(
+                    'Priority: ${task.priority}',
+                    style: const TextStyle(color: Colors.white54),
                   ),
                 ],
               ),
